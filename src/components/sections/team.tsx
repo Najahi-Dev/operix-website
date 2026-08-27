@@ -21,7 +21,7 @@ export async function Team() {
 
         <div className="mb-24">
           <ScrollReveal delay={0.1}>
-            <h2 className="text-5xl md:text-7xl font-display font-black uppercase tracking-tighter text-ink mb-6 max-w-3xl leading-[0.9]">
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-tighter text-ink mb-6 max-w-3xl leading-[0.9]">
               ENGINEERED BY EXPERTS WHO UNDERSTAND THE STAKES.
             </h2>
           </ScrollReveal>
@@ -34,7 +34,7 @@ export async function Team() {
           
           <div className="flex gap-6 animate-marquee-reverse w-max hover:[animation-play-state:paused]">
             {scrollingTeam.map((member, index) => (
-              <div key={`${member.id}-${index}`} className="w-[350px] shrink-0 whitespace-normal">
+              <div key={`${member.id}-${index}`} className="w-[85vw] sm:w-[350px] shrink-0 whitespace-normal">
                 <div className="group border-2 border-ink bg-paper p-6 transition-all hover:-translate-y-1 hover:shadow-brutal h-full flex flex-col">
                   <div className="w-full aspect-square bg-ink/5 border-2 border-ink mb-6 relative overflow-hidden">
                     {/* Abstract placeholder for photo */}

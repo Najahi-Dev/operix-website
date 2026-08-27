@@ -78,15 +78,16 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu (Full Screen Brutalist) */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-ink border-b border-steel/20 shadow-xl px-6 py-8 flex flex-col gap-6">
-          <ul className="flex flex-col gap-4 text-base font-medium text-paper">
-            {NAV_LINKS.map((link) => (
-              <li key={link.name}>
+        <div className="md:hidden fixed inset-0 top-[72px] bg-ink border-t border-paper/20 z-[40] flex flex-col pt-12 px-6">
+          <ul className="flex flex-col gap-6 text-4xl font-display font-black uppercase tracking-tighter text-paper">
+            {NAV_LINKS.map((link, i) => (
+              <li key={link.name} className="border-b border-paper/20 pb-6 flex items-baseline gap-4">
+                <span className="font-mono text-sm tracking-widest text-signal">0{i + 1}</span>
                 <Link
                   href={link.href}
-                  className="block w-full py-2 hover:text-signal transition-colors"
+                  className="hover:text-signal transition-colors block"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
@@ -94,9 +95,11 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <Button asChild className="w-full">
-            <Link href="#contact" onClick={() => setIsMobileMenuOpen(false)}>Book a Demo</Link>
-          </Button>
+          <div className="mt-12">
+            <Button asChild className="w-full h-16 text-lg font-mono tracking-widest uppercase rounded-none border-2 border-paper bg-signal hover:bg-paper hover:text-ink text-paper shadow-[8px_8px_0_var(--color-paper)]">
+              <Link href="#contact" onClick={() => setIsMobileMenuOpen(false)}>Book a Demo</Link>
+            </Button>
+          </div>
         </div>
       )}
     </header>

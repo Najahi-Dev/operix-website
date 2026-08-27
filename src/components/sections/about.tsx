@@ -14,7 +14,7 @@ export function About() {
 
         <div className="grid lg:grid-cols-2 gap-16 items-start mt-16">
           <ScrollReveal delay={0.1}>
-            <h2 className="text-5xl md:text-7xl font-display font-black uppercase tracking-tighter text-ink leading-[0.9] mb-8">
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-tighter text-ink leading-[0.9] mb-8">
               LOGIC SHOULD NEVER BE A BOTTLENECK.
             </h2>
             

@@ -21,7 +21,7 @@ export async function Portfolio() {
 
         <div className="flex flex-col md:flex-row md:items-start justify-between mb-24 gap-8">
           <ScrollReveal delay={0.1} className="max-w-3xl">
-            <h2 className="text-5xl md:text-7xl font-display font-black uppercase tracking-tighter text-ink leading-[0.9] mb-8">
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-tighter text-ink leading-[0.9] mb-8">
               SYSTEMS BUILT FOR<br/>SCALE AND PRECISION.
             </h2>
           </ScrollReveal>
@@ -50,7 +50,7 @@ export async function Portfolio() {
                   </div>
                 </div>
 
-                <div className="lg:w-80 bg-ink p-8 flex flex-col justify-center gap-8 shrink-0 relative overflow-hidden transition-transform shadow-brutal border-2 border-ink">
+                <div className="w-full lg:w-80 bg-ink p-8 flex flex-col justify-center gap-8 shrink-0 relative overflow-hidden transition-transform shadow-brutal border-2 border-ink">
                   {parsedMetrics.map(metric => (
                     <div key={metric.label} className="relative z-10">
                       <p className="font-mono text-[10px] text-paper/50 uppercase tracking-widest mb-1 font-bold">{metric.label}</p>

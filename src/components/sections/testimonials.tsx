@@ -27,7 +27,7 @@ export async function Testimonials() {
           
           <div className="flex gap-6 animate-marquee w-max hover:[animation-play-state:paused]">
             {scrollingTestimonials.map((testimonial, index) => (
-              <div key={`${testimonial.id}-${index}`} className="w-[450px] shrink-0 whitespace-normal">
+              <div key={`${testimonial.id}-${index}`} className="w-[85vw] md:w-[450px] shrink-0 whitespace-normal">
                 <div className="h-full border-2 border-ink bg-paper p-8 relative flex flex-col transition-transform hover:-translate-y-1 hover:shadow-brutal-ink">
                   <Quote className="text-signal/20 w-16 h-16 absolute top-6 right-6" />
                   

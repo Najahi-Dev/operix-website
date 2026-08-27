@@ -34,7 +34,7 @@ export async function Services() {
              {/* Brutalist Callout Card mimicking the screenshot's price card */}
              <div className="border-2 border-ink bg-ink text-paper p-8 shadow-brutal relative">
                <p className="font-mono text-xs text-signal uppercase tracking-widest font-bold mb-4">THE OPERIX STANDARD</p>
-               <h3 className="text-5xl font-display font-black tracking-tighter mb-6 leading-none text-paper">FLAWLESS<br />EXECUTION</h3>
+               <h3 className="text-4xl md:text-5xl font-display font-black tracking-tighter mb-6 leading-none text-paper">FLAWLESS<br />EXECUTION</h3>
                <p className="text-paper/80 text-sm leading-relaxed mb-8">
                  Full-stack engineering, from physical POS hardware integration to robust cloud architectures. We build for the long run.
                </p>

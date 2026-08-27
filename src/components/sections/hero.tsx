@@ -32,8 +32,8 @@ export function Hero() {
             </ScrollReveal>
             
             <ScrollReveal delay={0.2}>
-              <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold leading-tight tracking-tight text-paper mb-6">
-                Software that runs your business at the speed of a <span className="text-signal">transaction.</span>
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-black leading-[0.9] tracking-tighter uppercase text-paper mb-6">
+                SYSTEMS THAT RUN AT THE SPEED OF <span className="text-signal">TRANSACTION.</span>
               </h1>
             </ScrollReveal>
 
