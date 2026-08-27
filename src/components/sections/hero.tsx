@@ -141,6 +141,45 @@ export function Hero() {
                 >
                   STATUS: OPERATIONAL ✓
                 </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.1, delay: 2.2 }}
+                  className="mt-8 flex justify-center opacity-80"
+                >
+                  <svg width="100%" height="40" preserveAspectRatio="none" viewBox="0 0 100 40" className="text-ink">
+                    <rect x="0" y="0" width="3" height="40" fill="currentColor" />
+                    <rect x="5" y="0" width="1" height="40" fill="currentColor" />
+                    <rect x="8" y="0" width="4" height="40" fill="currentColor" />
+                    <rect x="14" y="0" width="2" height="40" fill="currentColor" />
+                    <rect x="18" y="0" width="1" height="40" fill="currentColor" />
+                    <rect x="22" y="0" width="5" height="40" fill="currentColor" />
+                    <rect x="29" y="0" width="2" height="40" fill="currentColor" />
+                    <rect x="33" y="0" width="3" height="40" fill="currentColor" />
+                    <rect x="38" y="0" width="1" height="40" fill="currentColor" />
+                    <rect x="42" y="0" width="4" height="40" fill="currentColor" />
+                    <rect x="48" y="0" width="2" height="40" fill="currentColor" />
+                    <rect x="52" y="0" width="5" height="40" fill="currentColor" />
+                    <rect x="59" y="0" width="1" height="40" fill="currentColor" />
+                    <rect x="62" y="0" width="3" height="40" fill="currentColor" />
+                    <rect x="67" y="0" width="2" height="40" fill="currentColor" />
+                    <rect x="71" y="0" width="4" height="40" fill="currentColor" />
+                    <rect x="77" y="0" width="1" height="40" fill="currentColor" />
+                    <rect x="81" y="0" width="3" height="40" fill="currentColor" />
+                    <rect x="86" y="0" width="2" height="40" fill="currentColor" />
+                    <rect x="90" y="0" width="5" height="40" fill="currentColor" />
+                    <rect x="97" y="0" width="3" height="40" fill="currentColor" />
+                  </svg>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.1, delay: 2.3 }}
+                  className="mt-2 text-center text-[10px] tracking-[0.3em] text-graphite/70"
+                >
+                  OPX-9982-114
+                </motion.div>
               </div>
 
               {/* Receipt bottom zig-zag edge effect */}

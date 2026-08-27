@@ -9,6 +9,7 @@ import { SectionLabel } from "@/components/ui/section-label"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
+import { submitContact } from "@/app/actions/contact"
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -32,10 +33,13 @@ export function Contact() {
   })
 
   const onSubmit = async (data: ContactFormValues) => {
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    console.log("Form data:", data)
-    setIsSubmitted(true)
+    try {
+      await submitContact(data)
+      setIsSubmitted(true)
+    } catch (e) {
+      console.error(e)
+      alert("Failed to submit. Please try again.")
+    }
   }
 
   return (
@@ -58,19 +62,18 @@ export function Contact() {
             <div className="flex flex-col gap-8 font-mono text-sm text-ink">
               <div>
                 <p className="text-steel uppercase tracking-widest mb-2 text-xs">Direct Line</p>
-                <a href="tel:+18005550199" className="text-lg hover:text-signal transition-colors font-semibold">+1 (800) 555-0199</a>
+                <a href="tel:+94720598628" className="text-lg hover:text-signal transition-colors font-semibold">+94720598628</a>
               </div>
               <div>
                 <p className="text-steel uppercase tracking-widest mb-2 text-xs">Secure Comm</p>
                 <a href="mailto:systems@operix.com" className="text-lg hover:text-signal transition-colors font-semibold">systems@operix.com</a>
               </div>
               <div>
-                <p className="text-steel uppercase tracking-widest mb-2 text-xs">Headquarters</p>
-                <address className="text-base not-italic">
-                  1044 Tech Node Blvd<br />
-                  Suite 900<br />
-                  San Francisco, CA 94107
-                </address>
+                <p className="text-steel uppercase tracking-widest mb-2 text-xs">Operations</p>
+                <p className="text-base">
+                  100% Online & Remote<br />
+                  Serving clients globally
+                </p>
               </div>
             </div>
           </ScrollReveal>

@@ -1,31 +1,15 @@
-"use client"
+
 
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
 import { SectionLabel } from "@/components/ui/section-label"
 import { Quote } from "lucide-react"
 
-const TESTIMONIALS = [
-  {
-    quote: "Operix didn't just build us a POS; they engineered a fail-safe system that processed $4M in transactions during our peak weekend without a single dropped connection.",
-    name: "James Harrington",
-    role: "COO",
-    company: "Lumina Retail Group",
-  },
-  {
-    quote: "The sheer speed of their deployment was staggering. What normally takes six months, they achieved in eight weeks, with absolute precision in the data migration.",
-    name: "Aisha Patel",
-    role: "Director of IT",
-    company: "Global Logistics Network",
-  },
-  {
-    quote: "Working with Operix feels different. There's no marketing fluff. They looked at our architecture, identified the bottlenecks, and shipped code that fixed it permanently.",
-    name: "Michael Chen",
-    role: "Founder",
-    company: "Finserve Tech",
-  },
-]
+import prisma from "@/lib/prisma"
 
-export function Testimonials() {
+export async function Testimonials() {
+  const testimonials = await prisma.testimonial.findMany({
+    orderBy: { order: "asc" }
+  })
   return (
     <section id="testimonials" className="py-24 bg-ink relative border-t border-steel/20">
       <div className="container mx-auto px-6 md:px-12">
@@ -34,7 +18,7 @@ export function Testimonials() {
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-          {TESTIMONIALS.map((testimonial, index) => (
+          {testimonials.map((testimonial, index) => (
             <ScrollReveal key={index} delay={0.1 + index * 0.1}>
               <div className="h-full border border-steel/30 bg-slate p-8 relative flex flex-col">
                 <Quote className="text-signal/20 w-12 h-12 absolute top-6 right-6" />
