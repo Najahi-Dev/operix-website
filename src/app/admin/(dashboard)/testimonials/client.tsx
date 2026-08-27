@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 import { createTestimonial, deleteTestimonial, updateTestimonial } from "./actions"
+import { ConfirmDialog } from "@/components/ui/confirm-dialog"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -20,6 +22,7 @@ export function TestimonialsClient({ initialData }: { initialData: Testimonial[]
   const [editingId, setEditingId] = useState<string | null>(null)
   const [form, setForm] = useState({ quote: "", name: "", role: "", company: "", order: 0 })
   const [loading, setLoading] = useState(false)
+  const [deleteId, setDeleteId] = useState<string | null>(null)
 
   const handleEdit = (t: Testimonial) => {
     setEditingId(t.id)
@@ -36,16 +39,24 @@ export function TestimonialsClient({ initialData }: { initialData: Testimonial[]
     setLoading(true)
     if (editingId) {
       await updateTestimonial(editingId, form)
+      toast.success("Item updated successfully")
     } else {
       await createTestimonial(form)
+      toast.success("Item created successfully")
     }
     // Simple page reload to get fresh server data for now
     window.location.reload()
   }
 
-  const handleDelete = async (id: string) => {
-    if (confirm("Delete this testimonial?")) {
-      await deleteTestimonial(id)
+  const handleDelete = (id: string) => {
+    setDeleteId(id)
+  }
+
+  const confirmDelete = async () => {
+    if (deleteId) {
+      await deleteTestimonial(deleteId)
+      toast.success("Item deleted successfully")
+      setDeleteId(null)
       window.location.reload()
     }
   }
@@ -98,6 +109,14 @@ export function TestimonialsClient({ initialData }: { initialData: Testimonial[]
           </div>
         ))}
       </div>
+      <ConfirmDialog
+        isOpen={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={confirmDelete}
+        title="Are you sure?"
+        description="This action cannot be undone. This item will be permanently deleted."
+        confirmText="Delete"
+      />
     </div>
   )
 }

@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 import { createCaseStudy, deleteCaseStudy, updateCaseStudy } from "./actions"
+import { ConfirmDialog } from "@/components/ui/confirm-dialog"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -19,6 +21,7 @@ export function PortfolioClient({ initialData }: { initialData: CaseStudy[] }) {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [form, setForm] = useState({ title: "", description: "", metrics: "[]", order: 0 })
   const [loading, setLoading] = useState(false)
+  const [deleteId, setDeleteId] = useState<string | null>(null)
 
   const handleEdit = (t: CaseStudy) => {
     setEditingId(t.id)
@@ -35,15 +38,23 @@ export function PortfolioClient({ initialData }: { initialData: CaseStudy[] }) {
     setLoading(true)
     if (editingId) {
       await updateCaseStudy(editingId, form)
+      toast.success("Item updated successfully")
     } else {
       await createCaseStudy(form)
+      toast.success("Item created successfully")
     }
     window.location.reload()
   }
 
-  const handleDelete = async (id: string) => {
-    if (confirm("Delete this case study?")) {
-      await deleteCaseStudy(id)
+  const handleDelete = (id: string) => {
+    setDeleteId(id)
+  }
+
+  const confirmDelete = async () => {
+    if (deleteId) {
+      await deleteCaseStudy(deleteId)
+      toast.success("Item deleted successfully")
+      setDeleteId(null)
       window.location.reload()
     }
   }
@@ -93,6 +104,14 @@ export function PortfolioClient({ initialData }: { initialData: CaseStudy[] }) {
           </div>
         ))}
       </div>
+      <ConfirmDialog
+        isOpen={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={confirmDelete}
+        title="Are you sure?"
+        description="This action cannot be undone. This item will be permanently deleted."
+        confirmText="Delete"
+      />
     </div>
   )
 }

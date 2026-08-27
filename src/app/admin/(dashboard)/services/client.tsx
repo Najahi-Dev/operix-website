@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 import { createService, deleteService, updateService } from "./actions"
+import { ConfirmDialog } from "@/components/ui/confirm-dialog"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -19,6 +21,7 @@ export function ServicesClient({ initialData }: { initialData: Service[] }) {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [form, setForm] = useState({ title: "", description: "", iconName: "", order: 0 })
   const [loading, setLoading] = useState(false)
+  const [deleteId, setDeleteId] = useState<string | null>(null)
 
   const handleEdit = (t: Service) => {
     setEditingId(t.id)
@@ -35,15 +38,23 @@ export function ServicesClient({ initialData }: { initialData: Service[] }) {
     setLoading(true)
     if (editingId) {
       await updateService(editingId, form)
+      toast.success("Item updated successfully")
     } else {
       await createService(form)
+      toast.success("Item created successfully")
     }
     window.location.reload()
   }
 
-  const handleDelete = async (id: string) => {
-    if (confirm("Delete this service?")) {
-      await deleteService(id)
+  const handleDelete = (id: string) => {
+    setDeleteId(id)
+  }
+
+  const confirmDelete = async () => {
+    if (deleteId) {
+      await deleteService(deleteId)
+      toast.success("Item deleted successfully")
+      setDeleteId(null)
       window.location.reload()
     }
   }
@@ -92,6 +103,14 @@ export function ServicesClient({ initialData }: { initialData: Service[] }) {
           </div>
         ))}
       </div>
+      <ConfirmDialog
+        isOpen={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={confirmDelete}
+        title="Are you sure?"
+        description="This action cannot be undone. This item will be permanently deleted."
+        confirmText="Delete"
+      />
     </div>
   )
 }

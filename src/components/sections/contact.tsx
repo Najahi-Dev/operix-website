@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { submitContact } from "@/app/actions/contact"
+import { toast } from "sonner"
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -38,7 +39,7 @@ export function Contact() {
       setIsSubmitted(true)
     } catch (e) {
       console.error(e)
-      alert("Failed to submit. Please try again.")
+      toast.error("Failed to submit. Please try again.")
     }
   }
 

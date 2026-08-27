@@ -1,6 +1,8 @@
 "use client"
 
 import { deleteContactMessage, updateContactStatus } from "./actions"
+import { ConfirmDialog } from "@/components/ui/confirm-dialog"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 
 type ContactMessage = {
@@ -15,9 +17,15 @@ type ContactMessage = {
 }
 
 export function ContactsClient({ items }: { items: ContactMessage[] }) {
-  const handleDelete = async (id: string) => {
-    if (confirm("Delete this message?")) {
-      await deleteContactMessage(id)
+  const handleDelete = (id: string) => {
+    setDeleteId(id)
+  }
+
+  const confirmDelete = async () => {
+    if (deleteId) {
+      await deleteContactMessage(deleteId)
+      toast.success("Item deleted successfully")
+      setDeleteId(null)
       window.location.reload()
     }
   }
@@ -62,6 +70,14 @@ export function ContactsClient({ items }: { items: ContactMessage[] }) {
           </div>
         </div>
       ))}
+      <ConfirmDialog
+        isOpen={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={confirmDelete}
+        title="Are you sure?"
+        description="This action cannot be undone. This item will be permanently deleted."
+        confirmText="Delete"
+      />
     </div>
   )
 }
