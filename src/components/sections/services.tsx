@@ -15,14 +15,14 @@ export async function Services() {
   })
   return (
     <section id="services" className="py-24 bg-paper relative text-ink border-t border-ink/20">
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12">
         <ScrollReveal>
           <SectionLabel number="01" subtitle="FOR BUSINESSES THAT CANNOT FAIL">CORE CAPABILITIES</SectionLabel>
         </ScrollReveal>
 
         <div className="flex flex-col md:flex-row md:items-start justify-between mb-24 gap-12">
           <ScrollReveal delay={0.1} className="max-w-3xl">
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-black uppercase tracking-tighter text-ink leading-[0.9] mb-8">
+            <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-black uppercase tracking-tighter text-ink leading-[0.9] mb-8">
               ENGINEERING.<br />PROPER SCALE.
             </h2>
             <p className="text-lg md:text-xl text-ink/80 max-w-xl font-body">
@@ -34,7 +34,7 @@ export async function Services() {
              {/* Brutalist Callout Card mimicking the screenshot's price card */}
              <div className="border-2 border-ink bg-ink text-paper p-8 shadow-brutal relative">
                <p className="font-mono text-xs text-signal uppercase tracking-widest font-bold mb-4">THE OPERIX STANDARD</p>
-               <h3 className="text-4xl md:text-5xl font-display font-black tracking-tighter mb-6 leading-none text-paper">FLAWLESS<br />EXECUTION</h3>
+               <h3 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tighter mb-6 leading-none text-paper">FLAWLESS<br />EXECUTION</h3>
                <p className="text-paper/80 text-sm leading-relaxed mb-8">
                  Full-stack engineering, from physical POS hardware integration to robust cloud architectures. We build for the long run.
                </p>

@@ -19,7 +19,7 @@ export function Hero() {
       {/* Grid Pattern Overlay (Optional subtle detail on top of 3D) */}
       <motion.div style={{ y: y1 }} className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_100%)] opacity-20 pointer-events-none z-0" />
 
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-8 items-center">
           
           {/* Left Content */}
@@ -32,7 +32,7 @@ export function Hero() {
             </ScrollReveal>
             
             <ScrollReveal delay={0.2}>
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-black leading-[0.9] tracking-tighter uppercase text-paper mb-6">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-black leading-[0.9] tracking-tighter uppercase text-paper mb-6">
                 SYSTEMS THAT RUN AT THE SPEED OF <span className="text-signal">TRANSACTION.</span>
               </h1>
             </ScrollReveal>

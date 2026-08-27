@@ -13,7 +13,7 @@ const NAV_LINKS = [
 export function Footer() {
   return (
     <footer className="bg-ink border-t border-steel/20 py-12 md:py-16">
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
           <div className="md:col-span-2">
             <Link href="/" className="inline-flex items-center gap-3 mb-6 hover:opacity-80 transition-opacity">

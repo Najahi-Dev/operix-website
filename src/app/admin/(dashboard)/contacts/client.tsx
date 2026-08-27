@@ -76,7 +76,7 @@ export function ContactsClient({ items }: { items: ContactMessage[] }) {
             </div>
           </div>
           
-          <div className="flex md:flex-col gap-2 shrink-0 w-full md:w-auto">
+          <div className="flex flex-wrap md:flex-col gap-2 shrink-0 w-full md:w-auto">
             {msg.status === 'UNREAD' && <Button size="sm" variant="outline" onClick={() => handleStatusChange(msg.id, 'READ')}>Mark Read</Button>}
             {msg.status !== 'RESOLVED' && <Button size="sm" variant="outline" onClick={() => handleStatusChange(msg.id, 'RESOLVED')}>Resolve</Button>}
             <Button size="sm" variant="outline" className="text-red-400 hover:text-red-300" onClick={() => handleDelete(msg.id)}><Trash2 className="w-4 h-4 mr-2" />Delete</Button>

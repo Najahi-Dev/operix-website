@@ -36,7 +36,7 @@ export function Navbar() {
           : "bg-transparent py-6"
       )}
     >
-      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between">
         <Link href="/" className="hover:opacity-80 transition-opacity flex items-center gap-3">
           <Image 
             src="/Operix.svg" 

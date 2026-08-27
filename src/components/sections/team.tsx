@@ -14,14 +14,14 @@ export async function Team() {
   const scrollingTeam = [...team, ...team, ...team, ...team]
   return (
     <section id="team" className="py-24 bg-paper relative border-t border-ink/20">
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12">
         <ScrollReveal>
           <SectionLabel number="04" subtitle="THE BENCH">LEADERSHIP</SectionLabel>
         </ScrollReveal>
 
         <div className="mb-24">
           <ScrollReveal delay={0.1}>
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-tighter text-ink mb-6 max-w-3xl leading-[0.9]">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-tighter text-ink mb-6 max-w-3xl leading-[0.9]">
               ENGINEERED BY EXPERTS WHO UNDERSTAND THE STAKES.
             </h2>
           </ScrollReveal>

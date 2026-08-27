@@ -14,14 +14,14 @@ export async function Portfolio() {
   })
   return (
     <section id="portfolio" className="py-24 bg-paper relative border-t border-ink/20">
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12">
         <ScrollReveal>
           <SectionLabel number="02" subtitle="SELECTED WORK">CASE FILES</SectionLabel>
         </ScrollReveal>
 
         <div className="flex flex-col md:flex-row md:items-start justify-between mb-24 gap-8">
           <ScrollReveal delay={0.1} className="max-w-3xl">
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-tighter text-ink leading-[0.9] mb-8">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-tighter text-ink leading-[0.9] mb-8">
               SYSTEMS BUILT FOR<br/>SCALE AND PRECISION.
             </h2>
           </ScrollReveal>
@@ -38,7 +38,7 @@ export async function Portfolio() {
                     {String(index + 1).padStart(2, '0')}
                   </div>
                   <div>
-                    <h3 className="text-4xl md:text-5xl font-display font-black uppercase tracking-tighter text-ink mb-6 group-hover:text-signal transition-colors leading-[0.9]">{study.title}</h3>
+                    <h3 className="text-3xl sm:text-4xl md:text-5xl font-display font-black uppercase tracking-tighter text-ink mb-6 group-hover:text-signal transition-colors leading-[0.9]">{study.title}</h3>
                     <p className="text-ink/80 text-lg leading-relaxed mb-8 font-body">
                       {study.description}
                     </p>
