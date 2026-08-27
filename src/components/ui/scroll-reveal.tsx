@@ -1,0 +1,67 @@
+"use client"
+
+import * as React from "react"
+import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
+
+interface ScrollRevealProps extends HTMLMotionProps<"div"> {
+  children: React.ReactNode
+  delay?: number
+  direction?: "up" | "down" | "left" | "right" | "none"
+  distance?: number
+  duration?: number
+}
+
+export function ScrollReveal({
+  children,
+  delay = 0,
+  direction = "up",
+  distance = 30,
+  duration = 0.5,
+  className,
+  ...props
+}: ScrollRevealProps) {
+  const prefersReducedMotion = useReducedMotion()
+
+  const getInitial = () => {
+    if (prefersReducedMotion || direction === "none") return { opacity: 0 }
+    switch (direction) {
+      case "up":
+        return { opacity: 0, y: distance }
+      case "down":
+        return { opacity: 0, y: -distance }
+      case "left":
+        return { opacity: 0, x: distance }
+      case "right":
+        return { opacity: 0, x: -distance }
+      default:
+        return { opacity: 0 }
+    }
+  }
+
+  const getAnimate = () => {
+    if (prefersReducedMotion || direction === "none") return { opacity: 1 }
+    switch (direction) {
+      case "up":
+      case "down":
+        return { opacity: 1, y: 0 }
+      case "left":
+      case "right":
+        return { opacity: 1, x: 0 }
+      default:
+        return { opacity: 1 }
+    }
+  }
+
+  return (
+    <motion.div
+      initial={getInitial()}
+      whileInView={getAnimate()}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration, delay, ease: "easeOut" }}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  )
+}
