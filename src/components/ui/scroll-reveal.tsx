@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
+import { motion, useReducedMotion, type HTMLMotionProps, type Variants } from "framer-motion"
 
 interface ScrollRevealProps extends HTMLMotionProps<"div"> {
   children: React.ReactNode
@@ -73,7 +73,7 @@ export function StaggerContainer({
   staggerChildren = 0.1,
   ...props
 }: HTMLMotionProps<"div"> & { delayChildren?: number; staggerChildren?: number }) {
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: {},
     show: {
       transition: {
@@ -98,7 +98,7 @@ export function StaggerContainer({
 }
 
 export function StaggerItem({ children, className, ...props }: HTMLMotionProps<"div">) {
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
   }

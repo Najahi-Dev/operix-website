@@ -3,6 +3,7 @@
 import { deleteContactMessage, updateContactStatus } from "./actions"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { toast } from "sonner"
+import { useState } from "react"
 import { Loader2, Pencil, Trash2, FolderOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -18,6 +19,8 @@ type ContactMessage = {
 }
 
 export function ContactsClient({ items }: { items: ContactMessage[] }) {
+  const [deleteId, setDeleteId] = useState<string | null>(null)
+
   const handleDelete = (id: string) => {
     setDeleteId(id)
   }
