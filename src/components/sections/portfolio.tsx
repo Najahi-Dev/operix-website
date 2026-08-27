@@ -14,7 +14,7 @@ export async function Portfolio() {
   })
   return (
     <section id="portfolio" className="py-24 bg-paper relative border-t border-ink/20">
-      <div className="container mx-auto px-4 sm:px-6 md:px-12">
+      <div className="container mx-auto px-3 sm:px-4 md:px-5 lg:px-6">
         <ScrollReveal>
           <SectionLabel number="02" subtitle="SELECTED WORK">CASE FILES</SectionLabel>
         </ScrollReveal>

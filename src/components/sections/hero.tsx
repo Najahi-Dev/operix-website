@@ -19,7 +19,7 @@ export function Hero() {
       {/* Grid Pattern Overlay (Optional subtle detail on top of 3D) */}
       <motion.div style={{ y: y1 }} className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_100%)] opacity-20 pointer-events-none z-0" />
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
+      <div className="container mx-auto px-3 sm:px-4 md:px-5 lg:px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-8 items-center">
           
           {/* Left Content */}

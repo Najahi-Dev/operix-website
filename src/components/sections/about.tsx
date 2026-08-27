@@ -7,7 +7,7 @@ import { AnimatedCounter } from "@/components/ui/animated-counter"
 export function About() {
   return (
     <section id="about" className="py-24 bg-paper relative border-t border-ink/20">
-      <div className="container mx-auto px-4 sm:px-6 md:px-12">
+      <div className="container mx-auto px-3 sm:px-4 md:px-5 lg:px-6">
         <ScrollReveal>
           <SectionLabel number="03" subtitle="THE OPERIX STORY">ABOUT THE STUDIO</SectionLabel>
         </ScrollReveal>
