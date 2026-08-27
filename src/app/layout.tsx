@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/providers/auth-provider";
 import { Toaster } from "sonner";
+import { CustomCursor } from "@/components/ui/custom-cursor";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -44,7 +45,14 @@ export default function RootLayout({
         <AuthProvider>
           {children}
         </AuthProvider>
-        <Toaster theme="dark" position="bottom-right" className="font-mono text-sm" />
+        <Toaster 
+          position="bottom-right" 
+          toastOptions={{
+            style: { background: '#0A0F1E', border: '1px solid rgba(74, 90, 114, 0.3)', color: '#F7F5F1', borderRadius: '4px' },
+            className: 'font-mono text-sm shadow-xl'
+          }} 
+        />
+        <CustomCursor />
       </body>
     </html>
   );

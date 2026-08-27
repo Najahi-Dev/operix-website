@@ -3,6 +3,7 @@
 import { deleteContactMessage, updateContactStatus } from "./actions"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { toast } from "sonner"
+import { Loader2, Pencil, Trash2, FolderOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 type ContactMessage = {
@@ -41,7 +42,16 @@ export function ContactsClient({ items }: { items: ContactMessage[] }) {
 
   return (
     <div className="space-y-4">
-      {items.map(msg => (
+        {items.length === 0 && (
+          <div className="bg-ink border border-dashed border-steel/40 rounded-sm p-12 flex flex-col items-center justify-center text-center">
+            <div className="w-16 h-16 bg-slate rounded-full flex items-center justify-center mb-4">
+              <FolderOpen className="w-8 h-8 text-steel" />
+            </div>
+            <h3 className="text-lg font-bold font-display text-paper mb-2">No Data Found</h3>
+            <p className="text-sm font-mono text-steel max-w-sm">This section is currently empty. Add a new item above to get started.</p>
+          </div>
+        )}
+        {items.map(msg => (
         <div key={msg.id} className={`p-6 border flex flex-col md:flex-row justify-between items-start gap-6 ${msg.status === 'UNREAD' ? 'bg-slate border-signal/50' : 'bg-ink border-steel/20'}`}>
           <div className="w-full">
             <div className="flex flex-wrap justify-between gap-4 mb-4">
@@ -66,7 +76,7 @@ export function ContactsClient({ items }: { items: ContactMessage[] }) {
           <div className="flex md:flex-col gap-2 shrink-0 w-full md:w-auto">
             {msg.status === 'UNREAD' && <Button size="sm" variant="outline" onClick={() => handleStatusChange(msg.id, 'READ')}>Mark Read</Button>}
             {msg.status !== 'RESOLVED' && <Button size="sm" variant="outline" onClick={() => handleStatusChange(msg.id, 'RESOLVED')}>Resolve</Button>}
-            <Button size="sm" variant="outline" className="text-red-400 hover:text-red-300" onClick={() => handleDelete(msg.id)}>Delete</Button>
+            <Button size="sm" variant="outline" className="text-red-400 hover:text-red-300" onClick={() => handleDelete(msg.id)}><Trash2 className="w-4 h-4 mr-2" />Delete</Button>
           </div>
         </div>
       ))}

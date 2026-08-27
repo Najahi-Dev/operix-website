@@ -65,3 +65,47 @@ export function ScrollReveal({
     </motion.div>
   )
 }
+
+export function StaggerContainer({
+  children,
+  className,
+  delayChildren = 0.1,
+  staggerChildren = 0.1,
+  ...props
+}: HTMLMotionProps<"div"> & { delayChildren?: number; staggerChildren?: number }) {
+  const containerVariants = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren,
+        delayChildren,
+      },
+    },
+  }
+
+  return (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-50px" }}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+export function StaggerItem({ children, className, ...props }: HTMLMotionProps<"div">) {
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  }
+
+  return (
+    <motion.div variants={itemVariants} className={className} {...props}>
+      {children}
+    </motion.div>
+  )
+}

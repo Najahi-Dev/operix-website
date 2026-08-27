@@ -32,7 +32,7 @@ export function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         isScrolled
-          ? "bg-ink/90 backdrop-blur-md border-b border-steel/20 py-4"
+          ? "bg-ink/70 backdrop-blur-xl border-b border-steel/20 py-4 shadow-lg shadow-black/5"
           : "bg-transparent py-6"
       )}
     >

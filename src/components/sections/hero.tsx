@@ -1,15 +1,23 @@
 "use client"
 
 import * as React from "react"
-import { motion } from "framer-motion"
+import { motion, useScroll, useTransform } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
+import { VoxelBackground } from "@/components/ui/voxel-background"
 
 export function Hero() {
+  const { scrollY } = useScroll()
+  const y1 = useTransform(scrollY, [0, 1000], [0, 200])
+  const y2 = useTransform(scrollY, [0, 1000], [0, -100])
+
   return (
     <section className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
-      {/* Background Grid Pattern (Optional subtle detail) */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#4A5A721a_1px,transparent_1px),linear-gradient(to_bottom,#4A5A721a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_100%)] opacity-20 pointer-events-none" />
+      {/* 3D Voxel Background */}
+      <VoxelBackground />
+
+      {/* Grid Pattern Overlay (Optional subtle detail on top of 3D) */}
+      <motion.div style={{ y: y1 }} className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_100%)] opacity-20 pointer-events-none z-0" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-8 items-center">
@@ -59,6 +67,7 @@ export function Hero() {
           {/* Right Content - Receipt Signature Element */}
           <div className="lg:justify-self-end w-full max-w-sm">
             <motion.div
+              style={{ y: y2 }}
               initial={{ opacity: 0, y: -50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}

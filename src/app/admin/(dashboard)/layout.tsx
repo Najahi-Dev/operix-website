@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth/next"
 import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 import { redirect } from "next/navigation"
 import { Sidebar } from "./sidebar"
+import { PageTransition } from "@/components/ui/page-transition"
 
 export default async function AdminLayout({
   children,
@@ -21,7 +22,9 @@ export default async function AdminLayout({
 
       {/* Main Content */}
       <main className="flex-1 p-6 md:p-12 overflow-auto">
-        {children}
+        <PageTransition>
+          {children}
+        </PageTransition>
       </main>
     </div>
   )

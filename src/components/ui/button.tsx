@@ -15,7 +15,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium ring-offset-ink transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium ring-offset-ink transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
           {
             "bg-signal text-ink hover:bg-signal-bright": variant === "default",
             "border border-steel bg-transparent hover:bg-slate text-paper hover:text-paper hover:border-signal/50 hover:shadow-[0_0_15px_rgba(201,129,46,0.15)]": variant === "outline",

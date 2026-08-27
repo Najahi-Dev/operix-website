@@ -2,6 +2,7 @@
 
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
 import { SectionLabel } from "@/components/ui/section-label"
+import { AnimatedCounter } from "@/components/ui/animated-counter"
 
 export function About() {
   return (
@@ -34,15 +35,21 @@ export function About() {
             <ScrollReveal delay={0.3} className="bg-slate border border-steel/30 p-8 flex flex-col gap-8 font-mono">
               <div className="flex justify-between items-center border-b border-steel/20 pb-4">
                 <span className="text-steel uppercase tracking-widest text-sm">Years Active</span>
-                <span className="text-signal text-3xl font-bold">12+</span>
+                <span className="text-signal text-3xl font-bold">
+                  <AnimatedCounter value={12} />+
+                </span>
               </div>
               <div className="flex justify-between items-center border-b border-steel/20 pb-4">
                 <span className="text-steel uppercase tracking-widest text-sm">Projects Delivered</span>
-                <span className="text-signal text-3xl font-bold">150+</span>
+                <span className="text-signal text-3xl font-bold">
+                  <AnimatedCounter value={150} />+
+                </span>
               </div>
               <div className="flex justify-between items-center border-b border-steel/20 pb-4">
                 <span className="text-steel uppercase tracking-widest text-sm">Average Uptime</span>
-                <span className="text-signal text-3xl font-bold">99.99%</span>
+                <span className="text-signal text-3xl font-bold">
+                  <AnimatedCounter value={99.99} format={(val) => val.toFixed(2)} />%
+                </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-steel uppercase tracking-widest text-sm">Lines of Code</span>

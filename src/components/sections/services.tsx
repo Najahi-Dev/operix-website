@@ -1,7 +1,8 @@
 
 
 import { Server, Smartphone, Cpu, ShieldCheck } from "lucide-react"
-import { ScrollReveal } from "@/components/ui/scroll-reveal"
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal"
+import { SpotlightCard } from "@/components/ui/spotlight-card"
 import { SectionLabel } from "@/components/ui/section-label"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 
@@ -30,13 +31,13 @@ export async function Services() {
           </ScrollReveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, index) => {
             const Icon = (LucideIcons as any)[service.iconName] || LucideIcons.CheckCircle
             
             return (
-            <ScrollReveal key={service.id} delay={0.2 + index * 0.1}>
-              <Card className="h-full group">
+            <StaggerItem key={service.id}>
+              <SpotlightCard className="h-full group hover:-translate-y-1 transition-all duration-300">
                 <CardHeader>
                   <div className="h-12 w-12 rounded-sm bg-ink border border-steel/30 flex items-center justify-center mb-4 group-hover:border-signal/50 transition-colors">
                     <Icon className="h-6 w-6 text-signal" />
@@ -48,11 +49,11 @@ export async function Services() {
                     {service.description}
                   </CardDescription>
                 </CardContent>
-              </Card>
-            </ScrollReveal>
+              </SpotlightCard>
+            </StaggerItem>
             )
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   )
