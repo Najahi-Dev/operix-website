@@ -106,29 +106,29 @@ export function Contact() {
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="name" className="text-xs font-mono text-steel uppercase tracking-widest">Full Name</label>
-                    <Input id="name" {...register("name")} placeholder="Jane Doe" className="text-paper border-steel/30 focus-visible:border-signal" />
+                    <label htmlFor="name" className="text-xs font-mono text-paper/70 uppercase tracking-widest">Full Name</label>
+                    <Input id="name" {...register("name")} placeholder="Jane Doe" className="focus-visible:border-signal" />
                     {errors.name && <span className="text-xs text-red-400 font-mono">{errors.name.message}</span>}
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="text-xs font-mono text-steel uppercase tracking-widest">Work Email</label>
-                    <Input id="email" type="email" {...register("email")} placeholder="jane@company.com" className="text-paper border-steel/30 focus-visible:border-signal" />
+                    <label htmlFor="email" className="text-xs font-mono text-paper/70 uppercase tracking-widest">Work Email</label>
+                    <Input id="email" type="email" {...register("email")} placeholder="jane@company.com" className="focus-visible:border-signal" />
                     {errors.email && <span className="text-xs text-red-400 font-mono">{errors.email.message}</span>}
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="company" className="text-xs font-mono text-steel uppercase tracking-widest">Company</label>
-                    <Input id="company" {...register("company")} placeholder="Acme Corp" className="text-paper border-steel/30 focus-visible:border-signal" />
+                    <label htmlFor="company" className="text-xs font-mono text-paper/70 uppercase tracking-widest">Company</label>
+                    <Input id="company" {...register("company")} placeholder="Acme Corp" className="focus-visible:border-signal" />
                     {errors.company && <span className="text-xs text-red-400 font-mono">{errors.company.message}</span>}
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="service" className="text-xs font-mono text-steel uppercase tracking-widest">Service Interest</label>
+                    <label htmlFor="service" className="text-xs font-mono text-paper/70 uppercase tracking-widest">Service Interest</label>
                     <select 
                       id="service" 
                       {...register("service")}
-                      className="flex h-10 w-full rounded-sm border border-steel/30 bg-ink px-3 py-2 text-sm text-paper ring-offset-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 transition-colors"
+                      className="flex h-10 w-full rounded-sm border border-steel/50 bg-slate px-3 py-2 text-sm text-paper ring-offset-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 transition-colors"
                     >
                       <option value="">Select a service...</option>
                       <option value="pos">POS Systems</option>
@@ -140,8 +140,8 @@ export function Contact() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="message" className="text-xs font-mono text-steel uppercase tracking-widest">Project Details</label>
-                    <Textarea id="message" {...register("message")} placeholder="Tell us about your requirements..." className="text-paper border-steel/30 focus-visible:border-signal min-h-[120px]" />
+                    <label htmlFor="message" className="text-xs font-mono text-paper/70 uppercase tracking-widest">Project Details</label>
+                    <Textarea id="message" {...register("message")} placeholder="Tell us about your requirements..." className="focus-visible:border-signal min-h-[120px]" />
                     {errors.message && <span className="text-xs text-red-400 font-mono">{errors.message.message}</span>}
                   </div>
 

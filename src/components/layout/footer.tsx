@@ -16,14 +16,15 @@ export function Footer() {
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
           <div className="md:col-span-2">
-            <Link href="/" className="inline-block mb-6 hover:opacity-80 transition-opacity">
+            <Link href="/" className="inline-flex items-center gap-3 mb-6 hover:opacity-80 transition-opacity">
               <Image 
                 src="/Operix.svg" 
                 alt="Operix Logo" 
-                width={120} 
+                width={32} 
                 height={32} 
                 className="h-8 w-auto object-contain"
               />
+              <span className="font-display font-bold text-2xl tracking-tight text-paper">Operix</span>
             </Link>
             <p className="text-steel text-sm max-w-sm mb-6">
               Software that runs your business at the speed of a transaction. Precision engineering for POS and SaaS.

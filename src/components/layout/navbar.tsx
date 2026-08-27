@@ -37,15 +37,16 @@ export function Navbar() {
       )}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <Link href="/" className="hover:opacity-80 transition-opacity flex items-center">
+        <Link href="/" className="hover:opacity-80 transition-opacity flex items-center gap-3">
           <Image 
             src="/Operix.svg" 
             alt="Operix Logo" 
-            width={120} 
+            width={32} 
             height={32} 
             className="h-8 w-auto object-contain"
             priority
           />
+          <span className="font-display font-bold text-2xl tracking-tight text-paper">Operix</span>
         </Link>
 
         {/* Desktop Nav */}
