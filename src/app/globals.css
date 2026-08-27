@@ -6,8 +6,8 @@
   --color-steel: #4A5A72;
   --color-paper: #F7F5F1;
   --color-graphite: #1C2333;
-  --color-signal: #C9812E;
-  --color-signal-bright: #E8A33D;
+  --color-signal: #FF3B00;
+  --color-signal-bright: #FF5A26;
   
   --font-display: var(--font-space-grotesk);
   --font-body: var(--font-inter);
@@ -36,6 +36,11 @@ body {
   scrollbar-width: none;  /* Firefox */
 }
 
+/* Brutalist Aesthetic: Remove all rounded corners */
+* {
+  border-radius: 0 !important;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -61,5 +66,31 @@ body {
   }
   .animate-marquee-reverse {
     animation: marquee-reverse 30s linear infinite;
+  }
+  
+  .bg-scanlines {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 0, 0, 0.2) 50%,
+      rgba(0, 0, 0, 0.2)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    pointer-events: none;
+  }
+  
+  .shadow-brutal {
+    box-shadow: 8px 8px 0px 0px var(--color-signal);
+  }
+  
+  .shadow-brutal-ink {
+    box-shadow: 8px 8px 0px 0px var(--color-ink);
   }
 }

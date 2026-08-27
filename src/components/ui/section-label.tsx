@@ -3,20 +3,23 @@ import { cn } from "@/lib/utils"
 
 interface SectionLabelProps extends React.HTMLAttributes<HTMLDivElement> {
   number?: string
+  subtitle?: string
   children: React.ReactNode
 }
 
-export function SectionLabel({ number, children, className, ...props }: SectionLabelProps) {
+export function SectionLabel({ number, subtitle, children, className, ...props }: SectionLabelProps) {
   return (
     <div 
-      className={cn("flex items-center gap-4 text-sm font-mono tracking-widest text-steel uppercase mb-8", className)} 
+      className={cn("flex items-center gap-4 text-xs font-mono tracking-widest text-ink font-bold uppercase mb-16", className)} 
       {...props}
     >
-      <div className="flex items-center gap-2">
-        <span>//</span>
-        {number && <span>{number}</span>}
+      <div className="flex items-center gap-4 shrink-0">
+        <span className="text-ink">CH</span>
+        {number && <span className="text-signal">{number}</span>}
       </div>
-      <span>{children}</span>
+      <span className="shrink-0 text-ink">{children}</span>
+      <div className="flex-1 h-px bg-ink/30 mx-4" />
+      {subtitle && <span className="shrink-0 text-ink/70">{subtitle}</span>}
     </div>
   )
 }

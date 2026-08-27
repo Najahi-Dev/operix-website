@@ -41,7 +41,11 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${ibmPlexMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col font-body bg-ink text-paper selection:bg-signal/30 selection:text-paper">
+      <body className="min-h-full flex flex-col font-body bg-ink text-paper selection:bg-signal/30 selection:text-paper relative">
+        {/* Global Analog Effects */}
+        <div className="fixed inset-0 bg-scanlines z-[100] mix-blend-overlay pointer-events-none" />
+        <div className="fixed inset-0 bg-grain z-[100] mix-blend-overlay pointer-events-none opacity-20" />
+        
         <AuthProvider>
           {children}
         </AuthProvider>
